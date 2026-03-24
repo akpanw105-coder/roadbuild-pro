@@ -1,0 +1,163 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Application user with role-based access",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "manager", "foreman", "worker"] },
+        "assignedSiteId": { "type": "string" },
+        "isDemo": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "inactive"] }
+      },
+      "required": ["uid", "email", "name", "role"]
+    },
+    "Material": {
+      "title": "Material",
+      "description": "Construction material in central stock",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "location": { "type": "string" },
+        "supplier": { "type": "string" },
+        "deliveryDate": { "type": "string" },
+        "lowStockThreshold": { "type": "number" }
+      },
+      "required": ["name", "type", "quantity", "unit"]
+    },
+    "Site": {
+      "title": "Site",
+      "description": "Construction site project",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "status": { "type": "string" },
+        "progress": { "type": "number" },
+        "startDate": { "type": "string" },
+        "expectedEndDate": { "type": "string" },
+        "foremanId": { "type": "string" },
+        "managerId": { "type": "string" }
+      },
+      "required": ["name", "location", "status", "startDate", "expectedEndDate"]
+    },
+    "Worker": {
+      "title": "Worker",
+      "description": "Field staff member",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "assignedSiteId": { "type": "string" },
+        "contact": { "type": "string" },
+        "status": { "type": "string" },
+        "availability": { "type": "string" }
+      },
+      "required": ["name", "role", "assignedSiteId"]
+    },
+    "Equipment": {
+      "title": "Equipment",
+      "description": "Construction machinery",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "condition": { "type": "string" },
+        "status": { "type": "string" },
+        "assignedSiteId": { "type": "string" },
+        "lastMaintenanceDate": { "type": "string" },
+        "nextMaintenanceDate": { "type": "string" },
+        "maintenanceFrequencyDays": { "type": "number" }
+      },
+      "required": ["name", "condition", "status"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Daily worker attendance record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "siteId": { "type": "string" },
+        "date": { "type": "string" },
+        "checkIn": { "type": "string" },
+        "status": { "type": "string", "enum": ["present", "absent", "late"] }
+      },
+      "required": ["userId", "siteId", "date", "status"]
+    },
+    "MaintenanceLog": {
+      "title": "MaintenanceLog",
+      "description": "Record of equipment maintenance",
+      "type": "object",
+      "properties": {
+        "equipmentId": { "type": "string" },
+        "date": { "type": "string" },
+        "description": { "type": "string" },
+        "performedBy": { "type": "string" },
+        "cost": { "type": "number" }
+      },
+      "required": ["equipmentId", "date", "description", "performedBy"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "System-wide or role-specific announcement",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "targetRoles": { "type": "array", "items": { "type": "string" } },
+        "expiryDate": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "authorId": { "type": "string" }
+      },
+      "required": ["title", "message", "targetRoles", "expiryDate", "createdAt", "authorId"]
+    },
+    "DailyReport": {
+      "title": "DailyReport",
+      "description": "Daily progress report from site foreman",
+      "type": "object",
+      "properties": {
+        "siteId": { "type": "string" },
+        "foremanId": { "type": "string" },
+        "date": { "type": "string" },
+        "tasksCompleted": { "type": "string" },
+        "issues": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "managerComment": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["siteId", "foremanId", "date", "tasksCompleted", "status", "createdAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A specific task assigned to a site or worker.",
+      "type": "object",
+      "properties": {
+        "siteId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in-progress", "completed"] },
+        "assignedTo": { "type": "string", "description": "UID of the worker assigned to the task." },
+        "dueDate": { "type": "string" }
+      },
+      "required": ["siteId", "title", "status"]
+    }
+  },
+  "firestore": {
+    "users": { "schema": "User", "description": "User profiles" },
+    "materials": { "schema": "Material", "description": "Central inventory" },
+    "sites": { "schema": "Site", "description": "Construction projects" },
+    "workers": { "schema": "Worker", "description": "Field staff" },
+    "equipment": { "schema": "Equipment", "description": "Machinery fleet" },
+    "attendance": { "schema": "Attendance", "description": "Attendance logs" },
+    "maintenanceLogs": { "schema": "MaintenanceLog", "description": "Service history" },
+    "announcements": { "schema": "Announcement", "description": "System announcements" },
+    "dailyReports": { "schema": "DailyReport", "description": "Foreman reports" },
+    "tasks": { "schema": "Task", "description": "Site tasks and assignments" }
+  }
+}

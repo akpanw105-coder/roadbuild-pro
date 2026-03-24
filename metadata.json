@@ -1,0 +1,5 @@
+{
+  "name": "RoadBuild Pro",
+  "description": "A comprehensive inventory and operations management system for road construction companies, featuring materials tracking, worker management, site coordination, and equipment maintenance.",
+  "requestFramePermissions": ["geolocation"]
+}
